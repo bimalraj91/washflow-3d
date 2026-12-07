@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "washflow-3d", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "3230"], "port": 3230 }
+  ]
+}

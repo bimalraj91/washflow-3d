@@ -1,0 +1,46 @@
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin down($bp) {
+  @media (max-width: ($bp - 0.02px)) {
+    @content;
+  }
+}
+
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+/** Styles that apply only when the user asked for reduced motion. */
+@mixin motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 3px;
+  }
+}
+
+@mixin section-pad {
+  padding-block: clamp(5rem, 11vw, 9rem);
+}
